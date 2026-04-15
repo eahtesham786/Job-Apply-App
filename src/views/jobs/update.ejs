@@ -1,0 +1,29 @@
+<h2>Update Job</h2>
+
+<form method="POST" action="/jobs/<%= job.id %>/update">
+  <input
+    name="jobdesignation"
+    value="<%= job.jobdesignation %>"
+    class="form-control mb-2"
+  />
+  <input
+    name="companyname"
+    value="<%= job.companyname %>"
+    class="form-control mb-2"
+  />
+  <input
+    name="joblocation"
+    value="<%= job.joblocation %>"
+    class="form-control mb-2"
+  />
+  <input name="salary" value="<%= job.salary %>" class="form-control mb-2" />
+  <input
+    name="numberofopenings"
+    value="<%= job.numberofopenings %>"
+    class="form-control mb-2"
+  />
+
+  <button class="btn btn-warning">Update Job</button>
+</form>
+
+<a href="/jobs" class="btn btn-secondary mt-2">Back</a>

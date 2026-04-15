@@ -1,0 +1,19 @@
+<h2>Applicants</h2>
+
+<% if (applicants.length === 0) { %>
+  <p>No applicants yet</p>
+<% } %>
+
+<% applicants.forEach(app => { %>
+  <div class="card p-3 mb-2">
+    <p><strong>Name:</strong> <%= app.name %></p>
+    <p><strong>Email:</strong> <%= app.email %></p>
+    <p><strong>Contact:</strong> <%= app.contact %></p>
+
+    <a href="<%= app.resumePath %>" target="_blank" class="btn btn-info btn-sm">
+      View Resume
+    </a>
+  </div>
+<% }) %>
+
+<a href="/jobs" class="btn btn-secondary mt-3">Back to Jobs</a>

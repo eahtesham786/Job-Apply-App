@@ -1,0 +1,9 @@
+<h2><%= job.jobdesignation %></h2>
+
+<p><strong>Company:</strong> <%= job.companyname %></p>
+<p><strong>Location:</strong> <%= job.joblocation %></p>
+<p><strong>Salary:</strong> <%= job.salary %></p>
+<p><strong>Openings:</strong> <%= job.numberofopenings %></p>
+
+<a href="/apply/<%= job.id %>" class="btn btn-success">Apply</a>
+<a href="/jobs" class="btn btn-secondary">Back</a>

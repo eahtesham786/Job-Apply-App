@@ -1,0 +1,74 @@
+<h2 class="mb-3 fw-bold">All Jobs</h2>
+
+<a href="/jobs/create" class="btn btn-success mb-4 rounded-pill px-3">
+  + Create Job
+</a>
+
+<% if (!jobs || jobs.length === 0) { %>
+  <p class="text-muted">No jobs available</p>
+<% } %>
+
+<div class="row">
+  <% jobs.forEach(job => { %>
+
+    <div class="col-md-6 col-lg-4 mb-3">
+      <div class="card h-100 shadow-sm mb-4 border-0 rounded-4 p-3 h-100">
+
+        <!-- Job Info -->
+        <div>
+          <h5 class="mb-1 fw-semibold">
+            <%= job.jobdesignation || "No Title" %>
+          </h5>
+          <p class="text-muted mb-2 small">
+            <%= job.companyname || "No Company" %>
+          </p>
+        </div>
+
+        <!-- Actions -->
+        <div class="mt-auto d-flex gap-2 flex-wrap">
+          <a href="/jobs/<%= String(job.id) %>" 
+             class="btn btn-outline-primary btn-sm rounded-pill">
+             View
+          </a>
+
+          <a href="/jobs/<%= String(job.id) %>/update" 
+             class="btn btn-outline-warning btn-sm rounded-pill">
+             Edit
+          </a>
+
+          <a href="/jobs/<%= String(job.id) %>/delete" 
+             class="btn btn-outline-danger btn-sm rounded-pill">
+             Delete
+          </a>
+
+          <a href="/jobs/<%= String(job.id) %>/applicants" 
+             class="btn btn-dark btn-sm rounded-pill">
+             Applicants
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  <% }) %>
+</div>
+
+<style>
+  .card {
+    transition: 0.2s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+  }
+</style>
+<!-- 🔥 PAGINATION START -->
+<div class="mt-4 text-center">
+  <% for (let i = 1; i <= totalPages; i++) { %>
+    <a href="/jobs?page=<%= i %>" 
+       class="btn btn-sm <%= i === currentPage ? 'btn-primary' : 'btn-outline-secondary' %> mx-1">
+      <%= i %>
+    </a>
+  <% } %>
+</div>
+<!-- 🔥 PAGINATION END -->

@@ -1,0 +1,38 @@
+<h2>Create Job</h2>
+
+<form method="POST" action="/jobs">
+  <input
+    name="jobdesignation"
+    class="form-control mb-2"
+    placeholder="Designation"
+    required
+  />
+  <input
+    name="companyname"
+    class="form-control mb-2"
+    placeholder="Company"
+    required
+  />
+  <input
+    name="joblocation"
+    class="form-control mb-2"
+    placeholder="Location"
+    required
+  />
+  <input
+    name="salary"
+    class="form-control mb-2"
+    placeholder="Salary"
+    required
+  />
+  <input
+    name="numberofopenings"
+    class="form-control mb-2"
+    placeholder="Openings"
+    required
+  />
+
+  <button class="btn btn-success">Create Job</button>
+</form>
+
+<a href="/jobs" class="btn btn-secondary mt-2">Back</a>

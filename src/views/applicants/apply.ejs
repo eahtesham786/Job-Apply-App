@@ -1,0 +1,18 @@
+<h2>Apply for Job</h2>
+
+<form method="POST" action="/apply/<%= job.id %>" enctype="multipart/form-data">
+  <input name="name" class="form-control mb-2" placeholder="Name" required />
+  <input name="email" class="form-control mb-2" placeholder="Email" required />
+  <input
+    name="contact"
+    class="form-control mb-2"
+    placeholder="Contact"
+    required
+  />
+
+  <input type="file" name="resume" class="form-control mb-2" required />
+
+  <button class="btn btn-primary">Apply</button>
+</form>
+
+<a href="/jobs/<%= job.id %>" class="btn btn-secondary mt-2">Back</a>
